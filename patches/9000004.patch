@@ -19,7 +19,7 @@ index 8c3899e..d9b2697 100644
      ]
  
 diff --git a/chrome/android/chrome_java_resources.gni b/chrome/android/chrome_java_resources.gni
-index 7856f19..19f2ea8 100644
+index 2b277a0..21442c4 100644
 --- a/chrome/android/chrome_java_resources.gni
 +++ b/chrome/android/chrome_java_resources.gni
 @@ -452,6 +452,7 @@ chrome_java_resources = [
@@ -676,7 +676,7 @@ index 0000000..300e3db
 +<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ExtraTranslation">
 +</resources>
 diff --git a/chrome/browser/ui/android/strings/translations/android_chrome_strings_fr.xtb b/chrome/browser/ui/android/strings/translations/android_chrome_strings_fr.xtb
-index fe6b944..10d1ebe 100644
+index ac4e9b1..58cedd6 100644
 --- a/chrome/browser/ui/android/strings/translations/android_chrome_strings_fr.xtb
 +++ b/chrome/browser/ui/android/strings/translations/android_chrome_strings_fr.xtb
 @@ -1,6 +1,42 @@
@@ -826,7 +826,7 @@ index 18c25fe..fbce3e2 100644
  <translation id="1965068424387304464">Astuce Chromium : enregistrez vos mots de passe</translation>
  <translation id="261308610302996111">Accédez au
 diff --git a/components/strings/components_strings_fr.xtb b/components/strings/components_strings_fr.xtb
-index 48f8f5f..777fb69 100644
+index ebf05c7..6914ad6 100644
 --- a/components/strings/components_strings_fr.xtb
 +++ b/components/strings/components_strings_fr.xtb
 @@ -1,6 +1,177 @@

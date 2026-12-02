@@ -1,8 +1,8 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-index 9bbcd20..1536186 100644
+index b8074d9..0ff7ff4 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-@@ -3259,6 +3259,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -3267,6 +3267,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
                  if (currentTab != null) {
                      RedirectHandlerTabHelper.updateIntentInTab(
                              currentTab, intent, /* isCustomTab= */ false);
@@ -10,7 +10,7 @@ index 9bbcd20..1536186 100644
                      currentTab.loadUrl(loadUrlParams);
                      resultTab = currentTab;
                  } else {
-@@ -6195,6 +6196,27 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6207,6 +6208,27 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
       * start with no tabs does, and a new tab otherwise. A homepage set to the bookmarks page opens
       * on the Bookmarks bar folder, like the toolbar's Bookmarks button.
       */
