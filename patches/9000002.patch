@@ -11,10 +11,10 @@ index 9e72a40..8c3899e 100644
        "java/src/org/chromium/chrome/browser/app/serial/SerialNotificationService.java",
        "java/src/org/chromium/chrome/browser/app/usb/UsbNotificationService.java",
 diff --git a/chrome/android/chrome_java_sources.gni b/chrome/android/chrome_java_sources.gni
-index c358a53..347ee7b 100644
+index 5c2c238..9564c0c 100644
 --- a/chrome/android/chrome_java_sources.gni
 +++ b/chrome/android/chrome_java_sources.gni
-@@ -292,6 +292,7 @@ chrome_java_sources = [
+@@ -297,6 +297,7 @@ chrome_java_sources = [
    "java/src/org/chromium/chrome/browser/bare/BareClearOnExit.java",
    "java/src/org/chromium/chrome/browser/bare/BareDiagnostics.java",
    "java/src/org/chromium/chrome/browser/bare/BareClearVeil.java",
@@ -56,12 +56,12 @@ index 354ca7c..c9890cd 100644
          android:key="bare_clear_history"
          android:persistent="false"
 diff --git a/chrome/android/java/res_chromium_base/values/channel_constants.xml b/chrome/android/java/res_chromium_base/values/channel_constants.xml
-index 4f3e17e..bca9d97 100644
+index 3225d0e..7ea1e79 100644
 --- a/chrome/android/java/res_chromium_base/values/channel_constants.xml
 +++ b/chrome/android/java/res_chromium_base/values/channel_constants.xml
-@@ -75,6 +75,8 @@ found in the LICENSE file.
-     <string name="bare_video_choose_title">Choose the video to download</string>
-     <string name="bare_video_which_one">Can’t tell which video this is</string>
+@@ -86,6 +86,8 @@ found in the LICENSE file.
+     <string name="bare_video_saved_two_files">The video and its sound were saved as two separate files</string>
+     <string name="bare_video_stream_only">This video is only streamed in pieces, so it can’t be saved as one file</string>
      <string name="bare_welcome_security_note">Websites can still use the information they receive, and characteristics of your browser, to recognize or track a visitor.</string>
 +    <string name="bare_clear_on_swipe_title" translatable="false">Clear when swiped from recent apps</string>
 +    <string name="bare_clear_on_swipe_summary" translatable="false">Closing Bare from the recent apps screen clears what is selected below, as with Exit. If Android ends Bare before the clear is done, it finishes the next time you open Bare, before any page is shown.</string>
@@ -69,7 +69,7 @@ index 4f3e17e..bca9d97 100644
      <string name="bare_leave_as_exit_title">Treat leaving the app as exit</string>
      <string name="bare_leave_as_exit_summary">When you leave Bare, what is selected below is cleared right away, as with Exit. Opening a file picker, the share sheet or Settings does not count as leaving.</string>
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-index e70d8b2..9bbcd20 100644
+index 7c50d91..b8074d9 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 @@ -115,6 +115,7 @@ import org.chromium.chrome.browser.auxiliary_search.module.AuxiliarySearchModule
@@ -80,7 +80,7 @@ index e70d8b2..9bbcd20 100644
  import org.chromium.chrome.browser.bare.BareNewTabRise;
  import org.chromium.chrome.browser.back_press.MinimizeAppAndCloseTabBackPressHandler;
  import org.chromium.chrome.browser.back_press.MinimizeAppAndCloseTabBackPressHandler.MinimizeAppAndCloseTabType;
-@@ -6100,6 +6101,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6112,6 +6113,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
      public void onStart() {
          try (TraceEvent e = TraceEvent.scoped("ChromeTabbedActivity.onStart")) {
              super.onStart();
@@ -88,7 +88,7 @@ index e70d8b2..9bbcd20 100644
              if (BareClearVeil.isPending()) {
                  BareClearVeil.show(this);
                  finishInterruptedClear();
-@@ -6107,6 +6109,35 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6119,6 +6121,35 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          }
      }
  
@@ -124,7 +124,7 @@ index e70d8b2..9bbcd20 100644
      /** Set when Bare starts another screen itself, so that going there is not leaving the app. */
      private boolean mStartedOtherScreen;
  
-@@ -6148,10 +6179,35 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6160,10 +6191,35 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          if (profile == null) return;
          Profile original = profile.getOriginalProfile();
          if (!BareClearOnExit.hasWork(original)) return;
@@ -163,7 +163,7 @@ index e70d8b2..9bbcd20 100644
      }
  
      /** Set once this activity has taken over what an earlier run left pending. */
-@@ -6177,6 +6233,9 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6189,6 +6245,9 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          }
          mInterruptedClearTaken = true;
          Profile original = profileProvider.getOriginalProfile();
@@ -173,7 +173,7 @@ index e70d8b2..9bbcd20 100644
          if (!BareClearVeil.isPending()) {
              BareClearOnExit.resumeIfInterrupted(original, () -> {});
              return;
-@@ -6185,13 +6244,23 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6197,13 +6256,23 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          int[] stepsLeft = {2};
          Runnable step =
                  () -> {
@@ -200,7 +200,7 @@ index e70d8b2..9bbcd20 100644
                      step.run();
                  });
      }
-@@ -6211,6 +6280,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6223,6 +6292,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          try (TraceEvent e = TraceEvent.scoped("ChromeTabbedActivity.onStop")) {
              super.onStop();
              clearIfLeaving();
@@ -473,7 +473,7 @@ index c06d071..9c7050e 100644
      {P, kSetup, "https_only_mode_enabled", kBool, AnyBool},
      {P, kSetup, "bare.canvas_block_enabled", kBool, AnyBool},
 diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
-index 9b98b04..63c09c5 100644
+index 1af129a..23cccf8 100644
 --- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
 +++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
 @@ -500,6 +500,12 @@ public final class ChromePreferenceKeys {
@@ -489,7 +489,7 @@ index 9b98b04..63c09c5 100644
  
      /** Whether the vertical tabs drawer shows its tabs as a grid, two to a row. */
      public static final String BARE_VERTICAL_TABS_GRID = "Chrome.Bare.VerticalTabsGrid";
-@@ -1546,6 +1552,9 @@ public final class ChromePreferenceKeys {
+@@ -1563,6 +1569,9 @@ public final class ChromePreferenceKeys {
                  BARE_LEAVE_AS_EXIT,
                  BARE_CLEAR_CLOSE_TABS,
                  BARE_CLEAR_VEIL_PENDING,

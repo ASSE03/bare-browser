@@ -1,8 +1,8 @@
 diff --git a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-index 1536186..1370dcc 100644
+index 0ff7ff4..4f910e9 100644
 --- a/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
 +++ b/chrome/android/java/src/org/chromium/chrome/browser/ChromeTabbedActivity.java
-@@ -126,6 +126,7 @@ import org.chromium.chrome.browser.bare.BareWelcomeOverlay;
+@@ -127,6 +127,7 @@ import org.chromium.chrome.browser.bare.BareWelcomeOverlay;
  import org.chromium.chrome.browser.bare.notices.BareNotices;
  import org.chromium.chrome.browser.bare.player.BarePlayerController;
  import org.chromium.chrome.browser.bookmarks.BookmarkModel;
@@ -10,7 +10,7 @@ index 1536186..1370dcc 100644
  import org.chromium.chrome.browser.bookmarks.BookmarkOpenerImpl;
  import org.chromium.chrome.browser.bookmarks.BookmarkPane;
  import org.chromium.chrome.browser.bookmarks.BookmarkUtils;
-@@ -3066,7 +3067,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -3074,7 +3075,7 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
          } else {
              url = homepageGurl.getSpec();
          }
@@ -19,7 +19,7 @@ index 1536186..1370dcc 100644
          PartnerBrowserCustomizations.getInstance()
                  .onCreateInitialTab(
                          url,
-@@ -6224,12 +6225,65 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
+@@ -6236,12 +6237,65 @@ public class ChromeTabbedActivity extends ChromeActivity implements PreAttachInt
              getTabCreator(/* incognito= */ false).launchNtp(TabLaunchType.FROM_CHROME_UI);
              return;
          }
@@ -91,7 +91,7 @@ index 1536186..1370dcc 100644
  
      /** Set once this activity has taken over what an earlier run left pending. */
 diff --git a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
-index 63c09c5..8d597dc 100644
+index 23cccf8..eab950f 100644
 --- a/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
 +++ b/chrome/browser/preferences/android/java/src/org/chromium/chrome/browser/preferences/ChromePreferenceKeys.java
 @@ -507,6 +507,9 @@ public final class ChromePreferenceKeys {
@@ -104,7 +104,7 @@ index 63c09c5..8d597dc 100644
      /** Whether the vertical tabs drawer shows its tabs as a grid, two to a row. */
      public static final String BARE_VERTICAL_TABS_GRID = "Chrome.Bare.VerticalTabsGrid";
  
-@@ -1555,6 +1558,7 @@ public final class ChromePreferenceKeys {
+@@ -1572,6 +1575,7 @@ public final class ChromePreferenceKeys {
                  BARE_CLEAR_ON_SWIPE,
                  BARE_CLEAR_SWIPE_ARMED,
                  BARE_CLEAR_SWIPE_PENDING,
