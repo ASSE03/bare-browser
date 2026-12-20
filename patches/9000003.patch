@@ -24,11 +24,11 @@ index 4f68c53..1e1df55 100644
              return;
          }
          SnackbarManager snackbarManager = mParentContext.getSnackbarManager();
-diff --git a/chrome/android/java/src/org/chromium/chrome/browser/undo_tab_close_snackbar/UndoBarController.java b/chrome/android/java/src/org/chromium/chrome/browser/undo_tab_close_snackbar/UndoBarController.java
-index 474db4e..345db58 100644
---- a/chrome/android/java/src/org/chromium/chrome/browser/undo_tab_close_snackbar/UndoBarController.java
-+++ b/chrome/android/java/src/org/chromium/chrome/browser/undo_tab_close_snackbar/UndoBarController.java
-@@ -60,6 +60,12 @@ public abstract class UndoBarController
+diff --git a/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/undo_tab_close_snackbar/UndoBarController.java b/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/undo_tab_close_snackbar/UndoBarController.java
+index 2408761..28e0a78 100644
+--- a/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/undo_tab_close_snackbar/UndoBarController.java
++++ b/chrome/browser/tab_ui/android/java/src/org/chromium/chrome/browser/tab_ui/undo_tab_close_snackbar/UndoBarController.java
+@@ -70,6 +70,12 @@ public abstract class UndoBarController
          }
      }
  
@@ -41,18 +41,17 @@ index 474db4e..345db58 100644
      private final TokenHolder mThrottle = new TokenHolder(this::maybeProcessEvents);
      protected final TabModelSelector mTabModelSelector;
      protected final SnackbarManager.SnackbarManageable mSnackbarManageable;
-@@ -217,6 +223,14 @@ public abstract class UndoBarController
-     private void showUndoBar(UndoClosureSnapshot snapshot) {
-         if (snapshot.isEmpty()) return;
+@@ -298,6 +304,13 @@ public abstract class UndoBarController
+             return;
+         }
  
 +        if (!SHOW_UNDO_BAR) {
-+            // As onDismissNoAction() does for a bar that timed out: commit every closed tab.
-+            for (@TabId int tabId : new ShownBar(snapshot).mRemaining) {
-+                commitTabClosure(tabId);
-+            }
++            // Exactly what a bar that timed out unanswered does (onDismissNoAction()): the
++            // closing is committed, through the subclass's own handling.
++            handleDismissNoAction(entry.mSnapshot, entry.mRemainingTabIds);
 +            return;
 +        }
 +
-         UndoBarContent barContent = UndoBarContentFactory.create(mContext, snapshot);
- 
-         // showSnackbar() silently drops the bar when it cannot be shown; only track shown bars.
+         UndoBarContent barContent =
+                 UndoBarContentFactory.create(
+                         mContext, entry.mSnapshot, entry.mRemainingTabIds, entry.mRestoredGroupIds);
